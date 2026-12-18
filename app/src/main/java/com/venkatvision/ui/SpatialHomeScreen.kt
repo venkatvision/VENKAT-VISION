@@ -57,7 +57,7 @@ fun SpatialHomeScreen(vm: SpatialViewModel = viewModel()) {
                 ) {
                     when (p.type) {
                         PanelType.CLOCK -> ClockPanel()
-                        PanelType.BROWSER -> BrowserPanel(vm.browserUrl, vm::setBrowserUrl)
+                        PanelType.BROWSER -> BrowserPanel(vm.browserUrl, vm::updateBrowserUrl)
                         PanelType.PHOTOS -> PhotosPanel(vm.photos, vm::addPhotos, vm::clearPhotos)
                     }
                 }
