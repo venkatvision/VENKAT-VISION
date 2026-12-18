@@ -24,7 +24,7 @@ class SpatialViewModel : ViewModel() {
     fun reset(id: Int) { wm = wm.resetTransform(id) }
     fun gesture(id: Int, dx: Float, dy: Float, zoom: Float, rot: Float) { wm = wm.applyGesture(id, dx, dy, zoom, rot) }
 
-    fun setBrowserUrl(url: String) { browserUrl = url }
+    fun updateBrowserUrl(url: String) { browserUrl = url }
     fun addPhotos(uris: List<Uri>) { photos = (photos + uris).distinct() }
     fun clearPhotos() { photos = emptyList() }
 }
