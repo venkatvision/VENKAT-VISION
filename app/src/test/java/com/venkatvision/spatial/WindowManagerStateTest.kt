@@ -84,12 +84,14 @@ class WindowManagerStateTest {
     @Test fun gestureConvertsLocalPanToScreenSpace() {
         val a = empty.open(PanelType.CLOCK)
         val id = a.panels.single().id
-        // Rotate 90deg and scale 2x, then a local +10 x-pan must move the panel +20 along screen Y.
+        // Rotation is clamped to 45deg; at 2x scale, local +10 x-pan maps to
+        // equal positive screen-space X and Y deltas.
         val t = a.resizeBy(id, 2f).rotateBy(id, 45f).rotateBy(id, 45f)
         val before = t.panel(id)!!
         val after = t.applyGesture(id, 10f, 0f, 1f, 0f).panel(id)!!
-        assertEquals(before.x + 0f, after.x, 0.01f)
-        assertEquals(before.y + 20f, after.y, 0.01f)
+        val expectedDelta = 20f / kotlin.math.sqrt(2f)
+        assertEquals(before.x + expectedDelta, after.x, 0.01f)
+        assertEquals(before.y + expectedDelta, after.y, 0.01f)
     }
 
     @Test fun geometryIdentity() {
